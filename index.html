@@ -2,133 +2,638 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Student Information System</title>
-    <style>
-* {
-    box-sizing: border-box;
-}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Information System</title>
+
+<style>
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    padding: 35px 18px;
-    min-height: 100vh;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #eeeaff, #dff3ff);
-    color: #45415f;
+    background: #f2f0fc;
+    color: #46435f;
 }
 
-h2 {
-    text-align: center;
-    color: #7163a8;
-    font-size: 27px;
-    margin-bottom: 28px;
-}
-
-#login, #system {
-    background: rgba(255,255,255,0.92);
-    max-width: 430px;
-    margin: 25px auto;
-    padding: 30px 24px;
-    border-radius: 22px;
-    box-shadow: 0 10px 30px rgba(105, 96, 160, 0.13);
-}
-
-h3 {
-    color: #8273bd;
-    text-align: center;
-    font-size: 23px;
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-    margin: 7px 0;
-    border: 1px solid #ded8f4;
-    border-radius: 12px;
-    background: #faf9ff;
-    font-size: 15px;
-    outline: none;
-}
-
-input:focus {
-    border-color: #9c8bd5;
+button, input, select {
+    font: inherit;
 }
 
 button {
-    width: 100%;
-    padding: 14px;
-    margin: 7px 0;
-    border: none;
-    border-radius: 12px;
-    background: #9585ce;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
+    border: 0;
     cursor: pointer;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-weight: bold;
+    transition: .2s;
 }
 
-button:active {
-    opacity: 0.8;
+button:hover { opacity: .85; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+.primary {
+    background: #8878c5;
+    color: white;
 }
 
-#logoutBtn {
-    background: #d9d3ef;
-    color: #62558e;
+.blue {
+    background: #7da9c9;
+    color: white;
 }
+
+.soft {
+    background: #e9e4f8;
+    color: #665b91;
+}
+
+.danger {
+    background: #f4dfe7;
+    color: #a34f70;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ded9ed;
+    border-radius: 10px;
+    background: #fff;
+    outline: none;
+    margin-top: 6px;
+    color: #46435f;
+}
+
+input:focus, select:focus {
+    border-color: #998bd0;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #77718f;
+    margin-top: 13px;
+}
+
+/* LOGIN */
+
+#loginView {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #e9e5fb, #dceefa);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 390px;
+    background: white;
+    padding: 32px 26px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px #8175aa20;
+}
+
+.login-card h1 {
+    color: #796bb0;
+    text-align: center;
+    font-size: 25px;
+}
+
+.login-card p {
+    color: #89849d;
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.login-card button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* DASHBOARD */
+
+#dashboard {
+    display: none;
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 235px;
+    background: #8173b5;
+    padding: 28px 18px;
+    color: white;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: bold;
+    padding: 8px;
+    margin-bottom: 38px;
+}
+
+.sidebar-label {
+    font-size: 11px;
+    opacity: .7;
+    letter-spacing: 1px;
+    padding: 8px;
+}
+
+.nav-button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: white;
+    margin: 5px 0;
+    padding: 14px;
+}
+
+.nav-button.active,
+.nav-button:hover {
+    background: #ffffff27;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 22px;
+    left: 18px;
+    right: 18px;
+}
+
+.sidebar-bottom button {
+    width: 100%;
+    background: #ffffff;
+    color: #6e619c;
+}
+
+.main {
+    margin-left: 235px;
+    padding: 30px;
+    max-width: 1500px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    color: #5d5680;
+    margin: 0;
+}
+
+.topbar p {
+    color: #928ca7;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.user-label {
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 12px;
+    color: #8173b5;
+    overflow-wrap: anywhere;
+}
+
+.welcome {
+    background: linear-gradient(110deg, #9586cc, #82aecb);
+    border-radius: 17px;
+    padding: 25px;
+    color: white;
+    margin-bottom: 23px;
+}
+
+.welcome h2 {
+    margin: 0 0 8px;
+    font-size: 23px;
+}
+
+.welcome p {
+    margin: 0;
+    font-size: 13px;
+    opacity: .9;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #77708c0b;
+}
+
+.stat-card p {
+    color: #9690a8;
+    font-size: 12px;
+    margin: 0 0 10px;
+}
+
+.stat-card h2 {
+    color: #796bb0;
+    font-size: 27px;
+    margin: 0;
+}
+
+.content-card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 4px 15px #77708c0b;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 18px;
+    color: #625a85;
+    margin: 0;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 160px;
+    margin: 0;
+}
+
+.toolbar button {
+    width: auto;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 650px;
+    font-size: 13px;
+}
+
+th {
+    text-align: left;
+    background: #f1effa;
+    color: #726895;
+    padding: 14px 12px;
+}
+
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f0edf6;
+    color: #68647c;
+}
+
+.empty {
+    text-align: center;
+    color: #aaa4b8;
+    padding: 35px;
+}
+
+.action-cell {
+    display: flex;
+    gap: 6px;
+}
+
+.action-cell button {
+    padding: 8px 10px;
+    font-size: 11px;
+}
+
+/* MODAL */
+
+#studentModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #302a4866;
+    z-index: 10;
+    padding: 18px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-card {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    padding: 25px;
+    border-radius: 17px;
+    margin: auto;
+}
+
+.modal-card h2 {
+    color: #796bb0;
+    margin-top: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 13px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.modal-actions button { flex: 1; }
 
 #status {
-    padding: 12px;
-    border-radius: 10px;
-    background: #edf8ff;
-    color: #6486a5;
-    text-align: center;
-    font-size: 14px;
-}
-
-#user {
-    overflow-wrap: anywhere;
-    color: #8273bd;
-    font-size: 14px;
-}
-
-hr {
-    border: none;
-    border-top: 1px solid #eee9f8;
-    margin: 20px 0;
+    color: #77718f;
+    font-size: 12px;
+    margin-top: 15px;
 }
 
 #message {
-    color: #cf7292;
+    color: #b45e7e;
+    font-size: 13px;
     text-align: center;
-    font-size: 14px;
 }
-    </style>
+
+@media(max-width: 750px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .brand { margin-bottom: 12px; }
+
+    .sidebar-label { display: none; }
+
+    .nav-button {
+        display: inline-block;
+        width: auto;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .sidebar-bottom {
+        position: static;
+        margin-top: 10px;
+    }
+
+    .sidebar-bottom button { padding: 10px; }
+
+    .main {
+        margin-left: 0;
+        padding: 18px 13px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats { gap: 8px; }
+
+    .stat-card { padding: 13px; }
+
+    .stat-card h2 { font-size: 22px; }
+
+    .content-card { padding: 15px; }
+}
+
+@media(max-width: 420px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .welcome { padding: 20px; }
+}
+</style>
 </head>
+
 <body>
 
-<h2>Student Information System</h2>
+<!-- LOGIN -->
 
-<div id="login">
-    <h3>Login</h3>
-    <input type="email" id="email" placeholder="Email">
-    <br><br>
-    <input type="password" id="password" placeholder="Password">
-    <br><br>
-    <button id="loginBtn">Login</button>
-    <p id="message"></p>
-</div>
+<section id="loginView">
+    <div class="login-card">
+        <h1>Student Portal</h1>
+        <p>Student Information Management System</p>
 
-<div id="system" style="display:none;">
-    <p id="user"></p>
-    <button id="logoutBtn">Logout</button>
-    <hr>
-    <button id="menuBtn">Open Student Menu</button>
-    <p id="status"></p>
+        <form id="loginForm">
+            <label>Email Address</label>
+            <input type="email" id="email"
+                placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                placeholder="Enter your password" required>
+
+            <button class="primary" type="submit" id="loginBtn">
+                Login
+            </button>
+        </form>
+
+        <p id="message"></p>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard">
+
+    <aside class="sidebar">
+        <div class="brand">Student Portal</div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <button class="nav-button active" id="homeBtn">
+            Dashboard
+        </button>
+
+        <button class="nav-button" id="studentsBtn">
+            Student Records
+        </button>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Student Information Management</p>
+            </div>
+            <div class="user-label" id="user"></div>
+        </header>
+
+        <section class="welcome">
+            <h2>Welcome to your Dashboard</h2>
+            <p>Manage and organize your student records in one place.</p>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Students</p>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Available Slots</p>
+                <h2 id="availableSlots">10</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>System Status</p>
+                <h2 style="font-size:17px;">Connected</h2>
+            </div>
+        </section>
+
+        <section class="content-card" id="recordsSection">
+
+            <div class="section-heading">
+                <h2>Student Records</h2>
+                <button class="primary" id="addBtn">
+                    + Add Student
+                </button>
+            </div>
+
+            <div class="toolbar">
+                <input type="search" id="searchInput"
+                    placeholder="Search by Student ID or name...">
+
+                <button class="blue" id="searchBtn">
+                    Search
+                </button>
+
+                <button class="soft" id="clearSearchBtn">
+                    Clear
+                </button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Last Name</th>
+                            <th>First Name</th>
+                            <th>Grade</th>
+                            <th>Section</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="status">Connecting to database...</p>
+        </section>
+
+    </main>
+</section>
+
+<!-- ADD / EDIT MODAL -->
+
+<div id="studentModal">
+    <div class="modal-card">
+
+        <h2 id="modalTitle">Add Student</h2>
+
+        <form id="studentForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Student ID</label>
+                    <input id="studentId" required>
+                </div>
+
+                <div>
+                    <label>Last Name</label>
+                    <input id="lastName" required>
+                </div>
+
+                <div>
+                    <label>First Name</label>
+                    <input id="firstName" required>
+                </div>
+
+                <div>
+                    <label>Address</label>
+                    <input id="address" required>
+                </div>
+
+                <div>
+                    <label>Gender</label>
+                    <input id="gender" required>
+                </div>
+
+                <div>
+                    <label>Birthdate</label>
+                    <input id="birthdate" type="date" required>
+                </div>
+
+                <div>
+                    <label>Grade Level</label>
+                    <input id="gradeLevel" required>
+                </div>
+
+                <div>
+                    <label>Section</label>
+                    <input id="section" required>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="soft" id="cancelBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary" id="saveBtn">
+                    Save Record
+                </button>
+            </div>
+
+        </form>
+    </div>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
     getAuth,
@@ -159,33 +664,54 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-var student_id = [];
-var last_name = [];
-var first_name = [];
-var address = [];
-var gender = [];
-var birthdate = [];
-var grade_level = [];
-var section = [];
+let student_id = [];
+let last_name = [];
+let first_name = [];
+let address = [];
+let gender = [];
+let birthdate = [];
+let grade_level = [];
+let section = [];
 
-var record = 0;
-var found = 0;
-var search_id = "";
+let editIndex = -1;
+
+const fields = [
+    "student_id",
+    "last_name",
+    "first_name",
+    "address",
+    "gender",
+    "birthdate",
+    "grade_level",
+    "section"
+];
+
+const $ = id => document.getElementById(id);
+
+function normalizeArray(value) {
+    if (Array.isArray(value)) return value;
+    if (value && typeof value === "object") {
+        return Object.keys(value)
+            .sort((a, b) => Number(a) - Number(b))
+            .map(key => value[key]);
+    }
+    return [];
+}
 
 async function loadRecords() {
     const snapshot = await get(ref(db, "students"));
     const data = snapshot.val() || {};
 
-    student_id = data.student_id || [];
-    last_name = data.last_name || [];
-    first_name = data.first_name || [];
-    address = data.address || [];
-    gender = data.gender || [];
-    birthdate = data.birthdate || [];
-    grade_level = data.grade_level || [];
-    section = data.section || [];
+    student_id = normalizeArray(data.student_id);
+    last_name = normalizeArray(data.last_name);
+    first_name = normalizeArray(data.first_name);
+    address = normalizeArray(data.address);
+    gender = normalizeArray(data.gender);
+    birthdate = normalizeArray(data.birthdate);
+    grade_level = normalizeArray(data.grade_level);
+    section = normalizeArray(data.section);
 
-    record = student_id.length;
+    renderRecords();
 }
 
 async function saveRecords() {
@@ -199,229 +725,238 @@ async function saveRecords() {
         grade_level,
         section
     });
-    document.getElementById("status").textContent = "Records saved!";
+
+    updateStats();
+    renderRecords();
+    $("status").textContent = "Records saved successfully.";
 }
 
-async function addRecord() {
-    if (record >= 10) {
+function updateStats() {
+    $("totalStudents").textContent = student_id.length;
+    $("availableSlots").textContent = 10 - student_id.length;
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function renderRecords() {
+    const body = $("recordsBody");
+    const query = $("searchInput").value.toLowerCase().trim();
+
+    body.innerHTML = "";
+
+    let displayed = 0;
+
+    for (let i = 0; i < student_id.length; i++) {
+        const searchable = (
+            student_id[i] + " " +
+            last_name[i] + " " +
+            first_name[i]
+        ).toLowerCase();
+
+        if (query && !searchable.includes(query)) continue;
+
+        displayed++;
+
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+            <td>${escapeHTML(student_id[i])}</td>
+            <td>${escapeHTML(last_name[i])}</td>
+            <td>${escapeHTML(first_name[i])}</td>
+            <td>${escapeHTML(grade_level[i])}</td>
+            <td>${escapeHTML(section[i])}</td>
+            <td>
+                <div class="action-cell">
+                    <button class="blue" data-action="edit" data-index="${i}">
+                        Edit
+                    </button>
+                    <button class="danger" data-action="delete" data-index="${i}">
+                        Delete
+                    </button>
+                </div>
+            </td>
+        `;
+
+        body.appendChild(tr);
+    }
+
+    if (displayed === 0) {
+        body.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    No student records found.
+                </td>
+            </tr>
+        `;
+    }
+
+    updateStats();
+}
+
+function openModal(index = -1) {
+    editIndex = index;
+    $("studentForm").reset();
+
+    const isEditing = index !== -1;
+
+    $("modalTitle").textContent =
+        isEditing ? "Edit Student" : "Add Student";
+
+    $("saveBtn").textContent =
+        isEditing ? "Update Record" : "Save Record";
+
+    if (isEditing) {
+        $("studentId").value = student_id[index];
+        $("studentId").disabled = true;
+        $("lastName").value = last_name[index];
+        $("firstName").value = first_name[index];
+        $("address").value = address[index];
+        $("gender").value = gender[index];
+        $("birthdate").value = birthdate[index];
+        $("gradeLevel").value = grade_level[index];
+        $("section").value = section[index];
+    } else {
+        $("studentId").disabled = false;
+    }
+
+    $("studentModal").style.display = "flex";
+}
+
+function closeModal() {
+    $("studentModal").style.display = "none";
+    $("studentId").disabled = false;
+}
+
+async function addStudent(data) {
+    if (student_id.length >= 10) {
         alert("Maximum of 10 records only.");
         return;
     }
 
-    var id = prompt("Enter Student ID:");
-    if (id === null || id.trim() === "") return;
-
-    if (student_id.includes(id)) {
+    if (student_id.includes(data.id)) {
         alert("Student ID already exists!");
         return;
     }
 
-    var ln = prompt("Enter Last Name:");
-    if (ln === null) return;
-
-    var fn = prompt("Enter First Name:");
-    if (fn === null) return;
-
-    var ad = prompt("Enter Address:");
-    if (ad === null) return;
-
-    var ge = prompt("Enter Gender:");
-    if (ge === null) return;
-
-    var bd = prompt("Enter Birthdate:");
-    if (bd === null) return;
-
-    var gl = prompt("Enter Grade Level:");
-    if (gl === null) return;
-
-    var sec = prompt("Enter Section:");
-    if (sec === null) return;
-
-    student_id.push(id);
-    last_name.push(ln);
-    first_name.push(fn);
-    address.push(ad);
-    gender.push(ge);
-    birthdate.push(bd);
-    grade_level.push(gl);
-    section.push(sec);
-
-    record++;
-    await saveRecords();
-    alert("Record added successfully!");
-}
-
-async function searchRecord() {
-    search_id = prompt("Enter Student ID to search:");
-    if (search_id === null) return;
-
-    found = student_id.indexOf(search_id);
-
-    if (found === -1) {
-        alert("Record Not Found!");
-    } else {
-        alert(
-            "Student ID: " + student_id[found] +
-            "\nLast Name: " + last_name[found] +
-            "\nFirst Name: " + first_name[found] +
-            "\nAddress: " + address[found] +
-            "\nGender: " + gender[found] +
-            "\nBirthdate: " + birthdate[found] +
-            "\nGrade Level: " + grade_level[found] +
-            "\nSection: " + section[found]
-        );
-    }
-}
-
-async function editRecord() {
-    search_id = prompt("Enter Student ID to edit:");
-    if (search_id === null) return;
-
-    found = student_id.indexOf(search_id);
-
-    if (found === -1) {
-        alert("Record Not Found!");
-        return;
-    }
-
-    var ln = prompt("Enter New Last Name:", last_name[found]);
-    if (ln === null) return;
-
-    var fn = prompt("Enter New First Name:", first_name[found]);
-    if (fn === null) return;
-
-    var ad = prompt("Enter New Address:", address[found]);
-    if (ad === null) return;
-
-    var ge = prompt("Enter New Gender:", gender[found]);
-    if (ge === null) return;
-
-    var bd = prompt("Enter New Birthdate:", birthdate[found]);
-    if (bd === null) return;
-
-    var gl = prompt("Enter New Grade Level:", grade_level[found]);
-    if (gl === null) return;
-
-    var sec = prompt("Enter New Section:", section[found]);
-    if (sec === null) return;
-
-    last_name[found] = ln;
-    first_name[found] = fn;
-    address[found] = ad;
-    gender[found] = ge;
-    birthdate[found] = bd;
-    grade_level[found] = gl;
-    section[found] = sec;
+    student_id.push(data.id);
+    last_name.push(data.ln);
+    first_name.push(data.fn);
+    address.push(data.ad);
+    gender.push(data.ge);
+    birthdate.push(data.bd);
+    grade_level.push(data.gl);
+    section.push(data.sec);
 
     await saveRecords();
-    alert("Record updated successfully!");
 }
 
-async function deleteRecord() {
-    search_id = prompt("Enter Student ID to delete:");
-    if (search_id === null) return;
+async function updateStudent(data) {
+    const i = editIndex;
 
-    found = student_id.indexOf(search_id);
+    last_name[i] = data.ln;
+    first_name[i] = data.fn;
+    address[i] = data.ad;
+    gender[i] = data.ge;
+    birthdate[i] = data.bd;
+    grade_level[i] = data.gl;
+    section[i] = data.sec;
 
-    if (found === -1) {
-        alert("Record Not Found!");
-        return;
-    }
-
-    if (!confirm("Are you sure you want to delete this record?")) return;
-
-    student_id.splice(found, 1);
-    last_name.splice(found, 1);
-    first_name.splice(found, 1);
-    address.splice(found, 1);
-    gender.splice(found, 1);
-    birthdate.splice(found, 1);
-    grade_level.splice(found, 1);
-    section.splice(found, 1);
-
-    record--;
     await saveRecords();
-    alert("Record deleted successfully!");
 }
 
-async function openMenu() {
-    var choice = "";
+async function deleteStudent(index) {
+    if (!confirm(
+        "Are you sure you want to delete " +
+        first_name[index] + " " + last_name[index] + "?"
+    )) return;
 
-    while (choice.toUpperCase() !== "X") {
-        choice = prompt(
-            "STUDENT INFORMATION SYSTEM\n\n" +
-            "A - Add Record\n" +
-            "S - Search Record\n" +
-            "E - Edit Record\n" +
-            "D - Delete Record\n" +
-            "X - Exit\n\n" +
-            "Enter your choice:"
-        );
+    student_id.splice(index, 1);
+    last_name.splice(index, 1);
+    first_name.splice(index, 1);
+    address.splice(index, 1);
+    gender.splice(index, 1);
+    birthdate.splice(index, 1);
+    grade_level.splice(index, 1);
+    section.splice(index, 1);
 
-        if (choice === null) break;
-
-        try {
-            switch (choice.toUpperCase()) {
-                case "A":
-                    await addRecord();
-                    break;
-                case "S":
-                    await searchRecord();
-                    break;
-                case "E":
-                    await editRecord();
-                    break;
-                case "D":
-                    await deleteRecord();
-                    break;
-                case "X":
-                    alert("Exiting Student Information System.");
-                    break;
-                default:
-                    alert("Invalid choice!");
-            }
-        } catch (error) {
-            alert("Error: " + error.message);
-        }
-    }
+    await saveRecords();
 }
 
-document.getElementById("loginBtn").addEventListener("click", async () => {
-    var email = document.getElementById("email").value;
-    var password = document.getElementById("password").value;
+$("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    $("loginBtn").disabled = true;
+    $("message").textContent = "Logging in...";
 
     try {
-        await signInWithEmailAndPassword(auth, email, password);
+        await signInWithEmailAndPassword(
+            auth,
+            $("email").value.trim(),
+            $("password").value
+        );
+        $("message").textContent = "";
     } catch (error) {
-        document.getElementById("message").textContent = error.message;
+        $("message").textContent = error.message;
+    } finally {
+        $("loginBtn").disabled = false;
     }
 });
 
-document.getElementById("logoutBtn").addEventListener("click", () => {
-    signOut(auth);
+$("logoutBtn").addEventListener("click", async () => {
+    await signOut(auth);
 });
 
-document.getElementById("menuBtn").addEventListener("click", openMenu);
+$("addBtn").addEventListener("click", () => openModal());
 
-onAuthStateChanged(auth, async (user) => {
-    if (user) {
-        document.getElementById("login").style.display = "none";
-        document.getElementById("system").style.display = "block";
-        document.getElementById("user").textContent = "Logged in: " + user.email;
+$("cancelBtn").addEventListener("click", closeModal);
 
-        try {
-            await loadRecords();
-            document.getElementById("status").textContent =
-                "Connected! Records: " + record;
-        } catch (error) {
-            document.getElementById("status").textContent = error.message;
+$("studentForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const data = {
+        id: $("studentId").value.trim(),
+        ln: $("lastName").value.trim(),
+        fn: $("firstName").value.trim(),
+        ad: $("address").value.trim(),
+        ge: $("gender").value.trim(),
+        bd: $("birthdate").value,
+        gl: $("gradeLevel").value.trim(),
+        sec: $("section").value.trim()
+    };
+
+    try {
+        $("saveBtn").disabled = true;
+
+        if (editIndex === -1) {
+            await addStudent(data);
+        } else {
+            await updateStudent(data);
         }
-    } else {
-        document.getElementById("login").style.display = "block";
-        document.getElementById("system").style.display = "none";
+
+        closeModal();
+        $("status").textContent = "Changes saved successfully!";
+    } catch (error) {
+        alert("Unable to save: " + error.message);
+    } finally {
+        $("saveBtn").disabled = false;
     }
 });
-</script>
 
-</body>
-</html>
+$("recordsBody").addEventListener("click", async event => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    const index = Number(button.dataset.index);
+
+    try {
+        if (button.dataset.action === "edit") {
+            openModal(index);
+   
