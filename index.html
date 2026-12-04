@@ -1,4 +1,64 @@
-<script>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Information System</title>
+</head>
+<body>
+
+<h2>Student Information System</h2>
+
+<div id="login">
+    <h3>Login</h3>
+    <input type="email" id="email" placeholder="Email">
+    <br><br>
+    <input type="password" id="password" placeholder="Password">
+    <br><br>
+    <button id="loginBtn">Login</button>
+    <p id="message"></p>
+</div>
+
+<div id="system" style="display:none;">
+    <p id="user"></p>
+    <button id="logoutBtn">Logout</button>
+    <hr>
+    <button id="menuBtn">Open Student Menu</button>
+    <p id="status"></p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    set
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBm6oPOxS67N4_SrEs4JHFyHdoFxVikYp4",
+    authDomain: "activitynisanara.firebaseapp.com",
+    databaseURL: "https://activitynisanara-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "activitynisanara",
+    storageBucket: "activitynisanara.firebasestorage.app",
+    messagingSenderId: "582188611351",
+    appId: "1:582188611351:web:62e1a8d788557bafc42952",
+    measurementId: "G-54G4D8SFZ8"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
 var student_id = [];
 var last_name = [];
 var first_name = [];
@@ -8,161 +68,260 @@ var birthdate = [];
 var grade_level = [];
 var section = [];
 
-var letter = "";
 var record = 0;
 var found = 0;
 var search_id = "";
-var save = "";
 
-for (var i = 0; i < 10; i++) {
-    student_id[i] = "Not Found";
-    last_name[i] = "Not Found";
-    first_name[i] = "Not Found";
-    address[i] = "Not Found";
-    gender[i] = "Not Found";
-    birthdate[i] = "Not Found";
-    grade_level[i] = "Not Found";
-    section[i] = "Not Found";
+async function loadRecords() {
+    const snapshot = await get(ref(db, "students"));
+    const data = snapshot.val() || {};
+
+    student_id = data.student_id || [];
+    last_name = data.last_name || [];
+    first_name = data.first_name || [];
+    address = data.address || [];
+    gender = data.gender || [];
+    birthdate = data.birthdate || [];
+    grade_level = data.grade_level || [];
+    section = data.section || [];
+
+    record = student_id.length;
 }
 
-while (letter != "X" && letter != "x") {
+async function saveRecords() {
+    await set(ref(db, "students"), {
+        student_id,
+        last_name,
+        first_name,
+        address,
+        gender,
+        birthdate,
+        grade_level,
+        section
+    });
+    document.getElementById("status").textContent = "Records saved!";
+}
 
-    letter = prompt("STUDENT INFORMATION\n[A] Add Record\n[S] Search Record\n[E] Edit Record\n[D] Delete Record\n[X] Exit");
-
-    while (letter != "A" && letter != "a" &&
-           letter != "S" && letter != "s" &&
-           letter != "E" && letter != "e" &&
-           letter != "D" && letter != "d" &&
-           letter != "X" && letter != "x") {
-
-        alert("Invalid Input!");
-        letter = prompt("STUDENT INFORMATION\n[A] Add Record\n[S] Search Record\n[E] Edit Record\n[D] Delete Record\n[X] Exit");
+async function addRecord() {
+    if (record >= 10) {
+        alert("Maximum of 10 records only.");
+        return;
     }
 
-    if (letter == "A" || letter == "a") {
+    var id = prompt("Enter Student ID:");
+    if (id === null || id.trim() === "") return;
 
-        record = 0;
-        found = 0;
-
-        for (var i = 0; i < 10; i++) {
-            if (student_id[i] == "Not Found" && found == 0) {
-                record = i;
-                found = 1;
-            }
-        }
-
-        if (found == 0) {
-            alert("Record is Full!");
-        }
-        else {
-            student_id[record] = prompt("Student ID:");
-            last_name[record] = prompt("Last Name:");
-            first_name[record] = prompt("First Name:");
-            address[record] = prompt("Address:");
-            gender[record] = prompt("Gender:");
-            birthdate[record] = prompt("Birthdate:");
-            grade_level[record] = prompt("Grade Level:");
-            section[record] = prompt("Section:");
-
-            alert("Record Added!");
-        }
+    if (student_id.includes(id)) {
+        alert("Student ID already exists!");
+        return;
     }
 
-    else if (letter == "S" || letter == "s") {
+    var ln = prompt("Enter Last Name:");
+    if (ln === null) return;
 
-        search_id = prompt("Enter Student ID:");
-        found = 0;
+    var fn = prompt("Enter First Name:");
+    if (fn === null) return;
 
-        for (var i = 0; i < 10; i++) {
-            if (student_id[i] == search_id && student_id[i] != "Not Found") {
-                alert(
-                    "Student ID: " + student_id[i] +
-                    "\nLast Name: " + last_name[i] +
-                    "\nFirst Name: " + first_name[i] +
-                    "\nAddress: " + address[i] +
-                    "\nGender: " + gender[i] +
-                    "\nBirthdate: " + birthdate[i] +
-                    "\nGrade Level: " + grade_level[i] +
-                    "\nSection: " + section[i]
-                );
+    var ad = prompt("Enter Address:");
+    if (ad === null) return;
 
-                found = 1;
-            }
-        }
+    var ge = prompt("Enter Gender:");
+    if (ge === null) return;
 
-        if (found == 0) {
-            alert("Record Not Found!");
-        }
-    }
-      else if (letter == "E" || letter == "e") {
+    var bd = prompt("Enter Birthdate:");
+    if (bd === null) return;
 
-        search_id = prompt("Enter Student ID to Edit:");
-        found = 0;
+    var gl = prompt("Enter Grade Level:");
+    if (gl === null) return;
 
-        for (var i = 0; i < 10; i++) {
-            if (student_id[i] == search_id && student_id[i] != "Not Found" && found == 0) {
+    var sec = prompt("Enter Section:");
+    if (sec === null) return;
 
-                found = 1;
+    student_id.push(id);
+    last_name.push(ln);
+    first_name.push(fn);
+    address.push(ad);
+    gender.push(ge);
+    birthdate.push(bd);
+    grade_level.push(gl);
+    section.push(sec);
 
-                save = prompt("Last Name:", last_name[i]);
-                if (save != "") last_name[i] = save;
+    record++;
+    await saveRecords();
+    alert("Record added successfully!");
+}
 
-                save = prompt("First Name:", first_name[i]);
-                if (save != "") first_name[i] = save;
+async function searchRecord() {
+    search_id = prompt("Enter Student ID to search:");
+    if (search_id === null) return;
 
-                save = prompt("Address:", address[i]);
-                if (save != "") address[i] = save;
+    found = student_id.indexOf(search_id);
 
-                save = prompt("Gender:", gender[i]);
-                if (save != "") gender[i] = save;
-
-                save = prompt("Birthdate:", birthdate[i]);
-                if (save != "") birthdate[i] = save;
-
-                save = prompt("Grade Level:", grade_level[i]);
-                if (save != "") grade_level[i] = save;
-
-                save = prompt("Section:", section[i]);
-                if (save != "") section[i] = save;
-
-                alert("Record Updated!");
-            }
-        }
-
-        if (found == 0) {
-            alert("Record Not Found!");
-        }
-    }
-
-    else if (letter == "D" || letter == "d") {
-
-        search_id = prompt("Enter Student ID to Delete:");
-        found = 0;
-
-        for (var i = 0; i < 10; i++) {
-            if (student_id[i] == search_id && student_id[i] != "Not Found" && found == 0) {
-
-                student_id[i] = "Not Found";
-                last_name[i] = "Not Found";
-                first_name[i] = "Not Found";
-                address[i] = "Not Found";
-                gender[i] = "Not Found";
-                birthdate[i] = "Not Found";
-                grade_level[i] = "Not Found";
-                section[i] = "Not Found";
-
-                found = 1;
-                alert("Record Deleted!");
-            }
-        }
-
-        if (found == 0) {
-            alert("Record Not Found!");
-        }
-    }
-
-    else if (letter == "X" || letter == "x") {
-
+    if (found === -1) {
+        alert("Record Not Found!");
+    } else {
+        alert(
+            "Student ID: " + student_id[found] +
+            "\nLast Name: " + last_name[found] +
+            "\nFirst Name: " + first_name[found] +
+            "\nAddress: " + address[found] +
+            "\nGender: " + gender[found] +
+            "\nBirthdate: " + birthdate[found] +
+            "\nGrade Level: " + grade_level[found] +
+            "\nSection: " + section[found]
+        );
     }
 }
+
+async function editRecord() {
+    search_id = prompt("Enter Student ID to edit:");
+    if (search_id === null) return;
+
+    found = student_id.indexOf(search_id);
+
+    if (found === -1) {
+        alert("Record Not Found!");
+        return;
+    }
+
+    var ln = prompt("Enter New Last Name:", last_name[found]);
+    if (ln === null) return;
+
+    var fn = prompt("Enter New First Name:", first_name[found]);
+    if (fn === null) return;
+
+    var ad = prompt("Enter New Address:", address[found]);
+    if (ad === null) return;
+
+    var ge = prompt("Enter New Gender:", gender[found]);
+    if (ge === null) return;
+
+    var bd = prompt("Enter New Birthdate:", birthdate[found]);
+    if (bd === null) return;
+
+    var gl = prompt("Enter New Grade Level:", grade_level[found]);
+    if (gl === null) return;
+
+    var sec = prompt("Enter New Section:", section[found]);
+    if (sec === null) return;
+
+    last_name[found] = ln;
+    first_name[found] = fn;
+    address[found] = ad;
+    gender[found] = ge;
+    birthdate[found] = bd;
+    grade_level[found] = gl;
+    section[found] = sec;
+
+    await saveRecords();
+    alert("Record updated successfully!");
+}
+
+async function deleteRecord() {
+    search_id = prompt("Enter Student ID to delete:");
+    if (search_id === null) return;
+
+    found = student_id.indexOf(search_id);
+
+    if (found === -1) {
+        alert("Record Not Found!");
+        return;
+    }
+
+    if (!confirm("Are you sure you want to delete this record?")) return;
+
+    student_id.splice(found, 1);
+    last_name.splice(found, 1);
+    first_name.splice(found, 1);
+    address.splice(found, 1);
+    gender.splice(found, 1);
+    birthdate.splice(found, 1);
+    grade_level.splice(found, 1);
+    section.splice(found, 1);
+
+    record--;
+    await saveRecords();
+    alert("Record deleted successfully!");
+}
+
+async function openMenu() {
+    var choice = "";
+
+    while (choice.toUpperCase() !== "X") {
+        choice = prompt(
+            "STUDENT INFORMATION SYSTEM\n\n" +
+            "A - Add Record\n" +
+            "S - Search Record\n" +
+            "E - Edit Record\n" +
+            "D - Delete Record\n" +
+            "X - Exit\n\n" +
+            "Enter your choice:"
+        );
+
+        if (choice === null) break;
+
+        try {
+            switch (choice.toUpperCase()) {
+                case "A":
+                    await addRecord();
+                    break;
+                case "S":
+                    await searchRecord();
+                    break;
+                case "E":
+                    await editRecord();
+                    break;
+                case "D":
+                    await deleteRecord();
+                    break;
+                case "X":
+                    alert("Exiting Student Information System.");
+                    break;
+                default:
+                    alert("Invalid choice!");
+            }
+        } catch (error) {
+            alert("Error: " + error.message);
+        }
+    }
+}
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+    } catch (error) {
+        document.getElementById("message").textContent = error.message;
+    }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+    signOut(auth);
+});
+
+document.getElementById("menuBtn").addEventListener("click", openMenu);
+
+onAuthStateChanged(auth, async (user) => {
+    if (user) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("system").style.display = "block";
+        document.getElementById("user").textContent = "Logged in: " + user.email;
+
+        try {
+            await loadRecords();
+            document.getElementById("status").textContent =
+                "Connected! Records: " + record;
+        } catch (error) {
+            document.getElementById("status").textContent = error.message;
+        }
+    } else {
+        document.getElementById("login").style.display = "block";
+        document.getElementById("system").style.display = "none";
+    }
+});
 </script>
+
+</body>
+</html>
