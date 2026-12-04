@@ -1,0 +1,168 @@
+<script>
+var student_id = [];
+var last_name = [];
+var first_name = [];
+var address = [];
+var gender = [];
+var birthdate = [];
+var grade_level = [];
+var section = [];
+
+var letter = "";
+var record = 0;
+var found = 0;
+var search_id = "";
+var save = "";
+
+for (var i = 0; i < 10; i++) {
+    student_id[i] = "Not Found";
+    last_name[i] = "Not Found";
+    first_name[i] = "Not Found";
+    address[i] = "Not Found";
+    gender[i] = "Not Found";
+    birthdate[i] = "Not Found";
+    grade_level[i] = "Not Found";
+    section[i] = "Not Found";
+}
+
+while (letter != "X" && letter != "x") {
+
+    letter = prompt("STUDENT INFORMATION\n[A] Add Record\n[S] Search Record\n[E] Edit Record\n[D] Delete Record\n[X] Exit");
+
+    while (letter != "A" && letter != "a" &&
+           letter != "S" && letter != "s" &&
+           letter != "E" && letter != "e" &&
+           letter != "D" && letter != "d" &&
+           letter != "X" && letter != "x") {
+
+        alert("Invalid Input!");
+        letter = prompt("STUDENT INFORMATION\n[A] Add Record\n[S] Search Record\n[E] Edit Record\n[D] Delete Record\n[X] Exit");
+    }
+
+    if (letter == "A" || letter == "a") {
+
+        record = 0;
+        found = 0;
+
+        for (var i = 0; i < 10; i++) {
+            if (student_id[i] == "Not Found" && found == 0) {
+                record = i;
+                found = 1;
+            }
+        }
+
+        if (found == 0) {
+            alert("Record is Full!");
+        }
+        else {
+            student_id[record] = prompt("Student ID:");
+            last_name[record] = prompt("Last Name:");
+            first_name[record] = prompt("First Name:");
+            address[record] = prompt("Address:");
+            gender[record] = prompt("Gender:");
+            birthdate[record] = prompt("Birthdate:");
+            grade_level[record] = prompt("Grade Level:");
+            section[record] = prompt("Section:");
+
+            alert("Record Added!");
+        }
+    }
+
+    else if (letter == "S" || letter == "s") {
+
+        search_id = prompt("Enter Student ID:");
+        found = 0;
+
+        for (var i = 0; i < 10; i++) {
+            if (student_id[i] == search_id && student_id[i] != "Not Found") {
+                alert(
+                    "Student ID: " + student_id[i] +
+                    "\nLast Name: " + last_name[i] +
+                    "\nFirst Name: " + first_name[i] +
+                    "\nAddress: " + address[i] +
+                    "\nGender: " + gender[i] +
+                    "\nBirthdate: " + birthdate[i] +
+                    "\nGrade Level: " + grade_level[i] +
+                    "\nSection: " + section[i]
+                );
+
+                found = 1;
+            }
+        }
+
+        if (found == 0) {
+            alert("Record Not Found!");
+        }
+    }
+      else if (letter == "E" || letter == "e") {
+
+        search_id = prompt("Enter Student ID to Edit:");
+        found = 0;
+
+        for (var i = 0; i < 10; i++) {
+            if (student_id[i] == search_id && student_id[i] != "Not Found" && found == 0) {
+
+                found = 1;
+
+                save = prompt("Last Name:", last_name[i]);
+                if (save != "") last_name[i] = save;
+
+                save = prompt("First Name:", first_name[i]);
+                if (save != "") first_name[i] = save;
+
+                save = prompt("Address:", address[i]);
+                if (save != "") address[i] = save;
+
+                save = prompt("Gender:", gender[i]);
+                if (save != "") gender[i] = save;
+
+                save = prompt("Birthdate:", birthdate[i]);
+                if (save != "") birthdate[i] = save;
+
+                save = prompt("Grade Level:", grade_level[i]);
+                if (save != "") grade_level[i] = save;
+
+                save = prompt("Section:", section[i]);
+                if (save != "") section[i] = save;
+
+                alert("Record Updated!");
+            }
+        }
+
+        if (found == 0) {
+            alert("Record Not Found!");
+        }
+    }
+
+    else if (letter == "D" || letter == "d") {
+
+        search_id = prompt("Enter Student ID to Delete:");
+        found = 0;
+
+        for (var i = 0; i < 10; i++) {
+            if (student_id[i] == search_id && student_id[i] != "Not Found" && found == 0) {
+
+                student_id[i] = "Not Found";
+                last_name[i] = "Not Found";
+                first_name[i] = "Not Found";
+                address[i] = "Not Found";
+                gender[i] = "Not Found";
+                birthdate[i] = "Not Found";
+                grade_level[i] = "Not Found";
+                section[i] = "Not Found";
+
+                found = 1;
+                alert("Record Deleted!");
+            }
+        }
+
+        if (found == 0) {
+            alert("Record Not Found!");
+        }
+    }
+
+    else if (letter == "X" || letter == "x") {
+
+    }
+}
+</script>
