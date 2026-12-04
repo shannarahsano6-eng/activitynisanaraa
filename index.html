@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student's Information System</title>
+<title>STUDENT'S INFORMATION SYSTEM</title>
 
 <style>
 * {
@@ -14,276 +13,190 @@
 body {
     margin: 0;
     min-height: 100vh;
-    font-family: Arial, sans-serif;
-    color: #484663;
-    background: linear-gradient(135deg, #e9e5ff, #dceeff, #f5f1ff);
-    display: flex;
-    justify-content: center;
-    align-items: center;
     padding: 25px 15px;
+    font-family: Arial, sans-serif;
+    color: #514b70;
+    background: linear-gradient(135deg, #e9e4ff, #e2f0ff, #f8eaff);
 }
 
-button, input {
-    font: inherit;
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.94);
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(92,75,130,0.13);
+}
+
+h1 {
+    margin: 0 0 10px;
+    color: #7665a8;
+    text-align: center;
+    font-size: 27px;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9990b4;
+    margin-bottom: 28px;
+    font-size: 13px;
+}
+
+h2 {
+    color: #7868a5;
+    text-align: center;
+    font-size: 21px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #ded8f2;
+    border-radius: 10px;
+    background: #fbfaff;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #a99bd4;
+    box-shadow: 0 0 0 3px rgba(169,155,212,0.15);
 }
 
 button {
+    border: none;
+    border-radius: 11px;
+    padding: 13px 18px;
+    font-weight: bold;
     cursor: pointer;
+    transition: 0.2s;
+    font-size: 14px;
 }
 
-/* LOGIN */
-
-#loginPage {
-    width: 100%;
-    max-width: 390px;
-    background: white;
-    padding: 38px 30px;
-    border-radius: 22px;
-    box-shadow: 0 12px 35px rgba(100, 90, 160, 0.13);
-    text-align: center;
-}
-
-.login-icon {
-    width: 65px;
-    height: 65px;
-    border-radius: 20px;
-    margin: 0 auto 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #eeeaff;
-    color: #8174c8;
-    font-size: 30px;
-}
-
-#loginPage h2 {
-    margin: 0 0 8px;
-    font-size: 23px;
-    color: #5c548c;
-}
-
-#loginPage p {
-    color: #9691ac;
-    font-size: 13px;
-    margin-bottom: 25px;
-}
-
-#loginPage input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #e4e0f3;
-    border-radius: 10px;
-    margin-bottom: 13px;
-    outline: none;
-    background: #fbfaff;
-}
-
-#loginPage input:focus {
-    border-color: #a69bdf;
+button:hover {
+    filter: brightness(0.97);
+    transform: translateY(-2px);
 }
 
 .login-button {
     width: 100%;
-    border: none;
-    padding: 14px;
-    border-radius: 10px;
-    background: #8e82cc;
+    margin-top: 12px;
+    background: #b8a9e8;
     color: white;
-    font-weight: bold;
-    margin-top: 5px;
 }
 
-.login-button:hover {
-    background: #776ab8;
-}
-
-/* MAIN PAGE */
-
-#mainPage {
-    display: none;
-    width: 100%;
-    max-width: 780px;
-    text-align: center;
-}
-
-.main-container {
-    background: rgba(255, 255, 255, 0.94);
-    border-radius: 25px;
-    padding: 38px 35px;
-    box-shadow: 0 12px 35px rgba(100, 90, 160, 0.13);
-}
-
-.system-title {
-    color: #62598f;
-    font-size: 27px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin: 0 0 10px;
-}
-
-.system-subtitle {
-    color: #a19bb9;
-    font-size: 14px;
-    margin: 0 0 32px;
-}
-
-/* OPERATIONS */
-
-.operations {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-}
-
-.operation-button {
-    min-height: 125px;
-    border: 1px solid transparent;
-    border-radius: 17px;
-    padding: 22px 15px;
-    text-align: left;
-    transition: 0.2s;
-}
-
-.operation-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 17px rgba(90, 80, 140, 0.12);
-}
-
-.operation-button h3 {
-    margin: 0 0 9px;
-    font-size: 19px;
-    color: #514b78;
-}
-
-.operation-button p {
-    margin: 0;
-    font-size: 12px;
-    color: #77738f;
-    line-height: 1.5;
-}
-
-.add-button {
-    background: #eeeaff;
-    border-color: #e1dcff;
-}
-
-.edit-button {
-    background: #e4f1ff;
-    border-color: #d6e9ff;
-}
-
-.search-button {
-    background: #e5f4f3;
-    border-color: #d4ece9;
-}
-
-.delete-button {
-    background: #fcebed;
-    border-color: #f7dfe3;
-}
-
-.exit-button {
-    width: 100%;
-    margin-top: 20px;
-    padding: 14px;
-    border: none;
-    border-radius: 11px;
-    background: #77718f;
-    color: white;
-    font-weight: bold;
-    transition: 0.2s;
-}
-
-.exit-button:hover {
-    background: #5d5775;
-}
-
-/* STUDENT'S RECORD */
-
-#studentResult {
-    display: none;
-    margin-top: 25px;
-    padding: 24px;
-    background: #f8f7ff;
-    border: 1px solid #e5e0fa;
-    border-radius: 18px;
-    text-align: left;
-}
-
-#studentResult h2 {
-    text-align: center;
-    color: #62598f;
-    font-size: 19px;
-    margin: 0 0 20px;
-    letter-spacing: 0.5px;
-}
-
-.result-grid {
+.menu {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;
+    margin-top: 30px;
 }
 
-.result-item {
+.menu button {
+    min-height: 65px;
+    font-size: 15px;
+}
+
+.add-button {
+    background: #e5dcff;
+    color: #6f5a9c;
+}
+
+.edit-button {
+    background: #dceeff;
+    color: #557b9e;
+}
+
+.search-button {
+    background: #dff3eb;
+    color: #548a76;
+}
+
+.delete-button {
+    background: #ffe3eb;
+    color: #a45f78;
+}
+
+.exit-button {
+    grid-column: 1 / -1;
+    background: #77718f;
+    color: white;
+}
+
+.status {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #8379a5;
+    min-height: 18px;
+}
+
+.record-panel {
+    display: none;
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 15px;
+    background: #f7f4ff;
+    border: 1px solid #e7e0fa;
+}
+
+.record-panel h2 {
+    margin-top: 0;
+}
+
+.record-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.record-item {
     padding: 12px;
+    border-radius: 9px;
     background: white;
-    border-radius: 10px;
-    border: 1px solid #eeebf8;
-    min-width: 0;
-}
-
-.result-label {
-    display: block;
-    font-size: 11px;
-    color: #9993b2;
-    margin-bottom: 6px;
-    text-transform: uppercase;
-}
-
-.result-value {
-    display: block;
-    color: #514c70;
-    font-size: 14px;
-    font-weight: bold;
     overflow-wrap: anywhere;
 }
 
-#statusMessage {
-    margin-top: 15px;
-    font-size: 13px;
-    color: #8179a7;
-    min-height: 16px;
+.record-item strong {
+    display: block;
+    color: #9385b7;
+    font-size: 12px;
+    margin-bottom: 5px;
 }
 
-/* MOBILE */
+.record-item span {
+    color: #514b70;
+    font-size: 14px;
+}
 
-@media (max-width: 520px) {
-    .main-container {
-        padding: 28px 19px;
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 550px) {
+    .container {
+        padding: 22px 17px;
+        margin: 15px auto;
     }
 
-    .system-title {
+    h1 {
         font-size: 22px;
     }
 
-    .operations {
-        gap: 11px;
+    .menu {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
     }
 
-    .operation-button {
-        min-height: 115px;
-        padding: 17px 12px;
+    .menu button {
+        padding: 13px 8px;
+        font-size: 13px;
     }
 
-    .operation-button h3 {
-        font-size: 16px;
-    }
-
-    .operation-button p {
-        font-size: 11px;
-    }
-
-    .result-grid {
+    .record-grid {
         grid-template-columns: 1fr;
     }
 }
@@ -292,84 +205,88 @@ button {
 
 <body>
 
-<!-- LOGIN PAGE -->
+<div class="container" id="loginScreen">
+    <h1>STUDENT'S INFORMATION SYSTEM</h1>
+    <p class="subtitle">Please log in to continue</p>
 
-<div id="loginPage">
-    <div class="login-icon">S</div>
+    <form id="loginForm">
+        <input type="email" id="email" placeholder="Email address" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit" class="login-button">LOG IN</button>
+    </form>
 
-    <h2>STUDENT'S INFORMATION SYSTEM</h2>
-    <p>Sign in to access the student information system.</p>
-
-    <input type="email" id="email" placeholder="Email address">
-    <input type="password" id="password" placeholder="Password">
-
-    <button class="login-button" id="loginButton">
-        LOG IN
-    </button>
-
-    <div id="loginMessage" style="margin-top:15px;font-size:13px;color:#bd7184;"></div>
+    <p class="status" id="loginMessage"></p>
 </div>
 
-<!-- MAIN PAGE -->
+<div class="container hidden" id="appScreen">
+    <h1>STUDENT'S INFORMATION SYSTEM</h1>
+    <p class="subtitle">Student Information System</p>
 
-<div id="mainPage">
-    <div class="main-container">
+    <div class="menu">
+        <button class="add-button" id="addBtn">ADD</button>
+        <button class="edit-button" id="editBtn">EDIT</button>
+        <button class="search-button" id="searchBtn">SEARCH</button>
+        <button class="delete-button" id="deleteBtn">DELETE</button>
+        <button class="exit-button" id="exitBtn">EXIT</button>
+    </div>
 
-        <h1 class="system-title">STUDENT'S INFORMATION SYSTEM</h1>
+    <p class="status" id="statusMessage"></p>
 
-        <p class="system-subtitle">
-            Manage student information easily and efficiently.
-        </p>
+    <div class="record-panel" id="recordPanel">
+        <h2>STUDENT'S RECORD</h2>
 
-        <div class="operations">
+        <div class="record-grid">
+            <div class="record-item">
+                <strong>STUDENT ID</strong>
+                <span id="displayStudentId"></span>
+            </div>
 
-            <button class="operation-button add-button" id="addButton">
-                <h3>ADD</h3>
-                <p>Add a new student's information.</p>
-            </button>
+            <div class="record-item">
+                <strong>LAST NAME</strong>
+                <span id="displayLastName"></span>
+            </div>
 
-            <button class="operation-button edit-button" id="editButton">
-                <h3>EDIT</h3>
-                <p>Update an existing student's information.</p>
-            </button>
+            <div class="record-item">
+                <strong>FIRST NAME</strong>
+                <span id="displayFirstName"></span>
+            </div>
 
-            <button class="operation-button search-button" id="searchButton">
-                <h3>SEARCH</h3>
-                <p>Find a student using Student ID.</p>
-            </button>
+            <div class="record-item">
+                <strong>ADDRESS</strong>
+                <span id="displayAddress"></span>
+            </div>
 
-            <button class="operation-button delete-button" id="deleteButton">
-                <h3>DELETE</h3>
-                <p>Remove a student's information.</p>
-            </button>
+            <div class="record-item">
+                <strong>GENDER</strong>
+                <span id="displayGender"></span>
+            </div>
 
+            <div class="record-item">
+                <strong>BIRTHDATE</strong>
+                <span id="displayBirthdate"></span>
+            </div>
+
+            <div class="record-item">
+                <strong>GRADE LEVEL</strong>
+                <span id="displayGradeLevel"></span>
+            </div>
+
+            <div class="record-item">
+                <strong>SECTION</strong>
+                <span id="displaySection"></span>
+            </div>
         </div>
-
-        <!-- APPEARS ONLY AFTER SEARCH -->
-
-        <div id="studentResult">
-            <h2>STUDENT'S RECORD</h2>
-            <div class="result-grid" id="resultGrid"></div>
-        </div>
-
-        <div id="statusMessage"></div>
-
-        <button class="exit-button" id="exitButton">
-            EXIT
-        </button>
-
     </div>
 </div>
-</body>
-</html>
+<script type="module">
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
     getAuth,
     signInWithEmailAndPassword,
-    onAuthStateChanged,
-    signOut
+    signOut,
+    onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 import {
@@ -379,26 +296,21 @@ import {
     set
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
 
-
-/* FIREBASE CONFIGURATION */
-
 const firebaseConfig = {
     apiKey: "AIzaSyBm6oPOxS67N4_SrEs4JHFyHdoFxVikYp4",
     authDomain: "activitynisanara.firebaseapp.com",
     databaseURL: "https://activitynisanara-default-rtdb.asia-southeast1.firebasedatabase.app",
     projectId: "activitynisanara",
     storageBucket: "activitynisanara.firebasestorage.app",
-    messagingSenderId: "582188611351",
-    appId: "1:582188611351:web:62e1a8d788557bafc42952",
-    measurementId: "G-54G4D8SFZ8"
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getDatabase(app);
+const database = getDatabase(app);
 
-
-/* STUDENT DATA */
+const MAX_RECORDS = 10;
 
 let student_id = [];
 let last_name = [];
@@ -409,141 +321,53 @@ let birthdate = [];
 let grade_level = [];
 let section = [];
 
-const MAX_RECORDS = 10;
-
-const fields = [
-    "Student ID",
-    "Last Name",
-    "First Name",
-    "Address",
-    "Gender",
-    "Birthdate",
-    "Grade Level",
-    "Section"
+const studentFields = [
+    "student_id",
+    "last_name",
+    "first_name",
+    "address",
+    "gender",
+    "birthdate",
+    "grade_level",
+    "section"
 ];
 
-const resultFields = [
-    "Student ID",
-    "Last Name",
-    "First Name",
-    "Address",
-    "Gender",
-    "Birthdate",
-    "Grade Level",
-    "Section"
-];
+async function loadRecords() {
+    const snapshot = await get(ref(database, "students"));
 
+    const data = snapshot.exists() ? snapshot.val() : {};
 
-/* GET STUDENT DATA */
+    student_id = data.student_id || [];
+    last_name = data.last_name || [];
+    first_name = data.first_name || [];
+    address = data.address || [];
+    gender = data.gender || [];
+    birthdate = data.birthdate || [];
+    grade_level = data.grade_level || [];
+    section = data.section || [];
 
-function getRecord(index) {
-    return [
-        student_id[index],
-        last_name[index],
-        first_name[index],
-        address[index],
-        gender[index],
-        birthdate[index],
-        grade_level[index],
-        section[index]
-    ];
+    student_id = normalizeArray(student_id);
+    last_name = normalizeArray(last_name);
+    first_name = normalizeArray(first_name);
+    address = normalizeArray(address);
+    gender = normalizeArray(gender);
+    birthdate = normalizeArray(birthdate);
+    grade_level = normalizeArray(grade_level);
+    section = normalizeArray(section);
 }
-
-
-/* SET STUDENT DATA */
-
-function setRecord(index, values) {
-    student_id[index] = values[0];
-    last_name[index] = values[1];
-    first_name[index] = values[2];
-    address[index] = values[3];
-    gender[index] = values[4];
-    birthdate[index] = values[5];
-    grade_level[index] = values[6];
-    section[index] = values[7];
-}
-
-
-/* CLEAR STUDENT DATA */
-
-function clearData() {
-    student_id = [];
-    last_name = [];
-    first_name = [];
-    address = [];
-    gender = [];
-    birthdate = [];
-    grade_level = [];
-    section = [];
-}
-
-
-/* NORMALIZE DATABASE DATA */
 
 function normalizeArray(value) {
-    if (Array.isArray(value)) {
-        return value;
-    }
-
+    if (Array.isArray(value)) return value;
     if (value && typeof value === "object") {
         return Object.keys(value)
             .sort((a, b) => Number(a) - Number(b))
             .map(key => value[key]);
     }
-
     return [];
 }
 
-
-/* LOAD STUDENT RECORDS */
-
-async function loadRecords() {
-    const snapshot = await get(ref(db, "students"));
-
-    clearData();
-
-    if (!snapshot.exists()) {
-        return;
-    }
-
-    const data = snapshot.val();
-
-    const ids = normalizeArray(data.student_id);
-    const lastNames = normalizeArray(data.last_name);
-    const firstNames = normalizeArray(data.first_name);
-    const addresses = normalizeArray(data.address);
-    const genders = normalizeArray(data.gender);
-    const birthdates = normalizeArray(data.birthdate);
-    const gradeLevels = normalizeArray(data.grade_level);
-    const sections = normalizeArray(data.section);
-
-    for (let i = 0; i < ids.length; i++) {
-
-        if (
-            ids[i] === undefined ||
-            ids[i] === null ||
-            String(ids[i]).trim() === "" ||
-            String(ids[i]) === "Not Found"
-        ) {
-            continue;
-        }
-
-        student_id.push(String(ids[i]));
-        last_name.push(lastNames[i] ?? "");
-        first_name.push(firstNames[i] ?? "");
-        address.push(addresses[i] ?? "");
-        gender.push(genders[i] ?? "");
-        birthdate.push(birthdates[i] ?? "");
-        grade_level.push(gradeLevels[i] ?? "");
-        section.push(sections[i] ?? "");
-    }
-}
-
-
-/* SAVE STUDENT RECORDS */
-
 async function saveRecords() {
-    await set(ref(db, "students"), {
+    await set(ref(database, "students"), {
         student_id,
         last_name,
         first_name,
@@ -554,413 +378,330 @@ async function saveRecords() {
         section
     });
 }
-       
-/* HELPER FUNCTIONS */
 
-function showStatus(message) {
+function getRecord(index) {
+    return {
+        student_id: student_id[index] || "",
+        last_name: last_name[index] || "",
+        first_name: first_name[index] || "",
+        address: address[index] || "",
+        gender: gender[index] || "",
+        birthdate: birthdate[index] || "",
+        grade_level: grade_level[index] || "",
+        section: section[index] || ""
+    };
+}
+
+function setRecord(index, record) {
+    student_id[index] = record.student_id;
+    last_name[index] = record.last_name;
+    first_name[index] = record.first_name;
+    address[index] = record.address;
+    gender[index] = record.gender;
+    birthdate[index] = record.birthdate;
+    grade_level[index] = record.grade_level;
+    section[index] = record.section;
+}
+
+function clearData() {
+    student_id = [];
+    last_name = [];
+    first_name = [];
+    address = [];
+    gender = [];
+    birthdate = [];
+    grade_level = [];
+    section = [];
+}function showStatus(message) {
     document.getElementById("statusMessage").textContent = message;
 }
 
 function hideStudentRecord() {
-    document.getElementById("studentResult").style.display = "none";
-    document.getElementById("resultGrid").innerHTML = "";
+    document.getElementById("recordPanel").style.display = "none";
 }
 
 function findStudent(id) {
     return student_id.findIndex(
-        value => String(value).toLowerCase() === String(id).trim().toLowerCase()
+        value => String(value).trim() === String(id).trim()
     );
 }
 
+function askStudentDetails() {
+    const record = {};
 
-/* GET STUDENT DETAILS */
-
-function askStudentDetails(existing = null) {
-    const values = [];
-
-    for (let i = 0; i < fields.length; i++) {
-
-        if (existing && i === 0) {
-            values.push(existing[0]);
-            continue;
-        }
-
-        const answer = prompt(
-            fields[i] + ":",
-            existing ? String(existing[i] ?? "") : ""
-        );
-
-        if (answer === null) {
-            return null;
-        }
-
-        const cleaned = answer.trim();
-
-        if (cleaned === "") {
-            alert(fields[i] + " cannot be empty.");
-            return null;
-        }
-
-        values.push(cleaned);
+    record.student_id = prompt("Enter Student ID:");
+    if (record.student_id === null || !record.student_id.trim()) {
+        return null;
     }
 
-    return values;
+    record.last_name = prompt("Enter Last Name:");
+    if (record.last_name === null || !record.last_name.trim()) {
+        return null;
+    }
+
+    record.first_name = prompt("Enter First Name:");
+    if (record.first_name === null || !record.first_name.trim()) {
+        return null;
+    }
+
+    record.address = prompt("Enter Address:");
+    if (record.address === null || !record.address.trim()) {
+        return null;
+    }
+
+    record.gender = prompt("Enter Gender:");
+    if (record.gender === null || !record.gender.trim()) {
+        return null;
+    }
+
+    record.birthdate = prompt("Enter Birthdate (YYYY-MM-DD):");
+    if (record.birthdate === null || !record.birthdate.trim()) {
+        return null;
+    }
+
+    record.grade_level = prompt("Enter Grade Level:");
+    if (record.grade_level === null || !record.grade_level.trim()) {
+        return null;
+    }
+
+    record.section = prompt("Enter Section:");
+    if (record.section === null || !record.section.trim()) {
+        return null;
+    }
+
+    for (const field of Object.keys(record)) {
+        record[field] = record[field].trim();
+    }
+
+    return record;
 }
-
-
-/* DISPLAY STUDENT'S RECORD */
 
 function displayStudent(index) {
-    const values = getRecord(index);
-    const grid = document.getElementById("resultGrid");
+    const record = getRecord(index);
 
-    grid.innerHTML = "";
+    document.getElementById("displayStudentId").textContent = record.student_id;
+    document.getElementById("displayLastName").textContent = record.last_name;
+    document.getElementById("displayFirstName").textContent = record.first_name;
+    document.getElementById("displayAddress").textContent = record.address;
+    document.getElementById("displayGender").textContent = record.gender;
+    document.getElementById("displayBirthdate").textContent = record.birthdate;
+    document.getElementById("displayGradeLevel").textContent = record.grade_level;
+    document.getElementById("displaySection").textContent = record.section;
 
-    for (let i = 0; i < resultFields.length; i++) {
-        const item = document.createElement("div");
-        item.className = "result-item";
-
-        const label = document.createElement("span");
-        label.className = "result-label";
-        label.textContent = resultFields[i];
-
-        const value = document.createElement("span");
-        value.className = "result-value";
-        value.textContent = values[i] ?? "";
-
-        item.appendChild(label);
-        item.appendChild(value);
-        grid.appendChild(item);
-    }
-
-    document.getElementById("studentResult").style.display = "block";
+    document.getElementById("recordPanel").style.display = "block";
 }
-
-
-/* ADD STUDENT */
 
 async function addStudent() {
     hideStudentRecord();
-    showStatus("");
 
     if (student_id.length >= MAX_RECORDS) {
-        alert("The system can only store up to 10 student records.");
+        showStatus("Maximum of 10 student records reached.");
         return;
     }
 
-    const values = askStudentDetails();
+    const record = askStudentDetails();
 
-    if (values === null) {
+    if (!record) {
+        showStatus("Adding student cancelled.");
         return;
     }
 
-    if (findStudent(values[0]) !== -1) {
-        alert("Student ID already exists.");
+    if (findStudent(record.student_id) !== -1) {
+        showStatus("Student ID already exists.");
         return;
     }
-
-    const backup = [
-        [...student_id],
-        [...last_name],
-        [...first_name],
-        [...address],
-        [...gender],
-        [...birthdate],
-        [...grade_level],
-        [...section]
-    ];
-
-    setRecord(student_id.length, values);
 
     try {
+        setRecord(student_id.length, record);
         await saveRecords();
-        alert("Student record added successfully!");
-        showStatus("Student record successfully added.");
+        showStatus("Student successfully added!");
     } catch (error) {
-        [
-            student_id,
-            last_name,
-            first_name,
-            address,
-            gender,
-            birthdate,
-            grade_level,
-            section
-        ] = backup;
-
-        alert("Unable to save the record. Please check your connection and database rules.");
+        showStatus("Unable to save student. Please try again.");
         console.error(error);
+        await loadRecords();
     }
 }
-
-
-/* EDIT STUDENT */
 
 async function editStudent() {
     hideStudentRecord();
-    showStatus("");
 
-    const id = prompt("Enter the Student ID to edit:");
+    const id = prompt("Enter Student ID to edit:");
 
-    if (id === null || id.trim() === "") {
+    if (id === null || !id.trim()) {
+        showStatus("Editing cancelled.");
         return;
     }
 
     const index = findStudent(id);
 
     if (index === -1) {
-        alert("Student record not found.");
+        showStatus("Student ID not found.");
         return;
     }
 
-    const oldValues = getRecord(index);
-    const newValues = askStudentDetails(oldValues);
+    const updatedRecord = askStudentDetails();
 
-    if (newValues === null) {
+    if (!updatedRecord) {
+        showStatus("Editing cancelled.");
         return;
     }
 
-    const backup = [
-        [...student_id],
-        [...last_name],
-        [...first_name],
-        [...address],
-        [...gender],
-        [...birthdate],
-        [...grade_level],
-        [...section]
-    ];
-
-    setRecord(index, newValues);
+    if (
+        updatedRecord.student_id !== id.trim() &&
+        findStudent(updatedRecord.student_id) !== -1
+    ) {
+        showStatus("That Student ID already exists.");
+        return;
+    }
 
     try {
+        setRecord(index, updatedRecord);
         await saveRecords();
-        alert("Student record updated successfully!");
-        showStatus("Student record successfully updated.");
+        showStatus("Student record successfully updated!");
     } catch (error) {
-        [
-            student_id,
-            last_name,
-            first_name,
-            address,
-            gender,
-            birthdate,
-            grade_level,
-            section
-        ] = backup;
-
-        alert("Unable to update the record. Please try again.");
+        showStatus("Unable to update student. Please try again.");
         console.error(error);
+        await loadRecords();
     }
 }
 
-
-/* SEARCH STUDENT */
-
 async function searchStudent() {
     hideStudentRecord();
-    showStatus("");
 
-    const id = prompt("Enter the Student ID to search:");
+    const id = prompt("Enter Student ID to search:");
 
-    if (id === null || id.trim() === "") {
+    if (id === null || !id.trim()) {
+        showStatus("Search cancelled.");
         return;
     }
 
     const index = findStudent(id);
 
     if (index === -1) {
-        alert("Student record not found.");
-        showStatus("No matching student record found.");
+        showStatus("Student not found.");
         return;
     }
 
     displayStudent(index);
-    showStatus("Student record found.");
+    showStatus("Student record found!");
 }
-
-
-/* DELETE STUDENT */
 
 async function deleteStudent() {
     hideStudentRecord();
-    showStatus("");
 
-    const id = prompt("Enter the Student ID to delete:");
+    const id = prompt("Enter Student ID to delete:");
 
-    if (id === null || id.trim() === "") {
+    if (id === null || !id.trim()) {
+        showStatus("Deletion cancelled.");
         return;
     }
 
     const index = findStudent(id);
 
     if (index === -1) {
-        alert("Student record not found.");
+        showStatus("Student ID not found.");
         return;
     }
 
-    const fullName = first_name[index] + " " + last_name[index];
+    const confirmed = confirm(
+        "Are you sure you want to delete this student's record?"
+    );
 
-    if (!confirm("Are you sure you want to delete " + fullName + "?")) {
+    if (!confirmed) {
+        showStatus("Deletion cancelled.");
         return;
     }
-
-    const backup = [
-        [...student_id],
-        [...last_name],
-        [...first_name],
-        [...address],
-        [...gender],
-        [...birthdate],
-        [...grade_level],
-        [...section]
-    ];
-
-    student_id.splice(index, 1);
-    last_name.splice(index, 1);
-    first_name.splice(index, 1);
-    address.splice(index, 1);
-    gender.splice(index, 1);
-    birthdate.splice(index, 1);
-    grade_level.splice(index, 1);
-    section.splice(index, 1);
 
     try {
+        student_id.splice(index, 1);
+        last_name.splice(index, 1);
+        first_name.splice(index, 1);
+        address.splice(index, 1);
+        gender.splice(index, 1);
+        birthdate.splice(index, 1);
+        grade_level.splice(index, 1);
+        section.splice(index, 1);
+
         await saveRecords();
-        alert("Student record deleted successfully!");
-        showStatus("Student record successfully deleted.");
+        showStatus("Student record successfully deleted!");
     } catch (error) {
-        [
-            student_id,
-            last_name,
-            first_name,
-            address,
-            gender,
-            birthdate,
-            grade_level,
-            section
-        ] = backup;
-
-        alert("Unable to delete the record. Please try again.");
+        showStatus("Unable to delete student. Please try again.");
         console.error(error);
+        await loadRecords();
     }
-}
-        
-/* LOGIN */
-
-document.getElementById("loginButton").addEventListener("click", async () => {
+                          }
+    // LOGIN
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
 
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
+
     const message = document.getElementById("loginMessage");
-
-    message.textContent = "";
-
-    if (email === "" || password === "") {
-        message.textContent = "Please enter your email and password.";
-        return;
-    }
-
-    const button = document.getElementById("loginButton");
-
-    button.disabled = true;
-    button.textContent = "LOGGING IN...";
+    message.textContent = "Logging in...";
 
     try {
         await signInWithEmailAndPassword(auth, email, password);
-
+        message.textContent = "";
     } catch (error) {
-        message.textContent =
-            "Login failed. Please check your email and password.";
-
+        message.textContent = "Invalid email or password.";
         console.error(error);
-
-    } finally {
-        button.disabled = false;
-        button.textContent = "LOG IN";
     }
-
 });
 
+// ADD BUTTON
+document.getElementById("addBtn").addEventListener("click", addStudent);
 
-/* BUTTON EVENTS */
+// EDIT BUTTON
+document.getElementById("editBtn").addEventListener("click", editStudent);
 
-document.getElementById("addButton")
-    .addEventListener("click", addStudent);
+// SEARCH BUTTON
+document.getElementById("searchBtn").addEventListener("click", searchStudent);
 
-document.getElementById("editButton")
-    .addEventListener("click", editStudent);
+// DELETE BUTTON
+document.getElementById("deleteBtn").addEventListener("click", deleteStudent);
 
-document.getElementById("searchButton")
-    .addEventListener("click", searchStudent);
+// EXIT BUTTON
+document.getElementById("exitBtn").addEventListener("click", async function() {
+    const confirmed = confirm("Are you sure you want to exit?");
 
-document.getElementById("deleteButton")
-    .addEventListener("click", deleteStudent);
-
-
-/* EXIT */
-
-document.getElementById("exitButton").addEventListener("click", async () => {
-
-    if (!confirm("Are you sure you want to exit?")) {
-        return;
-    }
-
-    try {
+    if (confirmed) {
         await signOut(auth);
-
-    } catch (error) {
-        alert("Unable to exit. Please try again.");
-        console.error(error);
-    }
-
-});
-
-
-/* AUTHENTICATION STATE */
-
-onAuthStateChanged(auth, async user => {
-
-    const loginPage = document.getElementById("loginPage");
-    const mainPage = document.getElementById("mainPage");
-
-    if (user) {
-
-        loginPage.style.display = "none";
-        mainPage.style.display = "block";
-
         hideStudentRecord();
         showStatus("");
+    }
+});
+
+// AUTHENTICATION STATE
+onAuthStateChanged(auth, async function(user) {
+    const loginScreen = document.getElementById("loginScreen");
+    const appScreen = document.getElementById("appScreen");
+
+    if (user) {
+        loginScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
+
+        hideStudentRecord();
+        showStatus("Loading student data...");
 
         try {
             await loadRecords();
-
+            showStatus("Welcome! Select an operation.");
         } catch (error) {
-            alert(
-                "Unable to load student records. Please check your database rules."
-            );
-
+            showStatus("Unable to load student data. Check database access.");
             console.error(error);
         }
 
     } else {
-
-        mainPage.style.display = "none";
-        loginPage.style.display = "block";
+        appScreen.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
 
         document.getElementById("email").value = "";
         document.getElementById("password").value = "";
         document.getElementById("loginMessage").textContent = "";
-
-        hideStudentRecord();
-        showStatus("");
-        clearData();
-
     }
-
 });
 </script>
 
 </body>
-    </html>
-        
+</html>
